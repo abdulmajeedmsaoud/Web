@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تسجيل الدخول - عبدالمجيد محمد مسعود</title>
+    <link rel="stylesheet" href="/src/css/style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h2><a href="index.html">عبدالمجيد محمد</a></h2>
+            </div>
+            
+            <!-- Hamburger Menu -->
+            <input type="checkbox" id="nav-toggle" class="nav-toggle">
+            <label for="nav-toggle" class="nav-toggle-label">
+                <span></span>
+                <span></span>
+                <span></span>
+            </label>
+            
+            <div class="nav-menu">
+                <a href="index.html#home" class="nav-link">الرئيسية</a>
+                <a href="index.html#about" class="nav-link">نبذة</a>
+                <a href="index.html#skills" class="nav-link">المهارات</a>
+                <a href="index.html#contact" class="nav-link">اتصل بي</a>
+                <a href="login.html" class="nav-link login-btn active">تسجيل الدخول</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Login Section -->
+    <section class="auth-section">
+        <div class="container">
+            <div class="auth-container">
+                <div class="auth-card">
+                    <div class="auth-header">
+                        <h2>تسجيل الدخول</h2>
+                        <p>مرحباً بك مرة أخرى</p>
+                    </div>
+                    
+                    <form class="auth-form" id="loginForm">
+                        <div class="form-group">
+                            <label for="email">البريد الإلكتروني</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="password">كلمة المرور</label>
+                            <input type="password" id="password" name="password" required>
+                        </div>
+                        
+                        <div class="form-options">
+                            <label class="checkbox-container">
+                                <input type="checkbox" name="remember">
+                                <span class="checkmark"></span>
+                                تذكرني
+                            </label>
+                            <a href="#" class="forgot-password">نسيت كلمة المرور؟</a>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary btn-full">تسجيل الدخول</button>
+                    </form>
+                    
+                    <div class="auth-divider">
+                        <span>أو</span>
+                    </div>
+                    
+                    <div class="auth-switch">
+                        <p>ليس لديك حساب؟ <a href="#" onclick="showSignup()">إنشاء حساب جديد</a></p>
+                    </div>
+                </div>
+                
+                <!-- Signup Form (Hidden by default) -->
+                <div class="auth-card" id="signupCard" style="display: none;">
+                    <div class="auth-header">
+                        <h2>إنشاء حساب جديد</h2>
+                        <p>انضم إلينا اليوم</p>
+                    </div>
+                    
+                    <form class="auth-form" id="signupForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="firstName">الاسم الأول</label>
+                                <input type="text" id="firstName" name="firstName" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="lastName">الاسم الأخير</label>
+                                <input type="text" id="lastName" name="lastName" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="signupEmail">البريد الإلكتروني</label>
+                            <input type="email" id="signupEmail" name="email" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="signupPassword">كلمة المرور</label>
+                            <input type="password" id="signupPassword" name="password" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="confirmPassword">تأكيد كلمة المرور</label>
+                            <input type="password" id="confirmPassword" name="confirmPassword" required>
+                        </div>
+                        
+                        <div class="form-options">
+                            <label class="checkbox-container">
+                                <input type="checkbox" name="terms" required>
+                                <span class="checkmark"></span>
+                                أوافق على <a href="#">الشروط والأحكام</a>
+                            </label>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary btn-full">إنشاء حساب</button>
+                    </form>
+                    
+                    <div class="auth-divider">
+                        <span>أو</span>
+                    </div>
+                    
+                    <div class="auth-switch">
+                        <p>لديك حساب بالفعل؟ <a href="#" onclick="showLogin()">تسجيل الدخول</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 عبدالمجيد محمد مسعود. جميع الحقوق محفوظة.</p>
+        </div>
+    </footer>
+
+    <!-- Minimal CSS-only form switching -->
+    <style>
+        .auth-container {
+            position: relative;
+        }
+        
+        /* Simple form toggle using target pseudo-selector */
+        #loginCard:target ~ #signupCard {
+            display: none;
+        }
+        
+        #signupCard:target {
+            display: block;
+        }
+        
+        #signupCard:target ~ #loginCard {
+            display: none;
+        }
+    </style>
+    
+    <!-- Minimal inline script for form toggle (can be replaced with pure CSS if needed) -->
+    <script>
+        function showLogin() {
+            document.getElementById('loginForm').parentElement.style.display = 'block';
+            document.getElementById('signupCard').style.display = 'none';
+        }
+        
+        function showSignup() {
+            document.getElementById('loginForm').parentElement.style.display = 'none';
+            document.getElementById('signupCard').style.display = 'block';
+        }
+    </script>
+</body>
+</html>
